@@ -9,7 +9,7 @@ metadata:
     component: mysql
 type: Opaque
 stringData:
-  MYSQL_ROOT_PASSWORD: "RoboShop@1"
+    MYSQL_ROOT_PASSWORD: "RoboShop@1"
 
 ---
 
@@ -41,7 +41,7 @@ spec:
           image: mysql:8.0
           envFrom:
             - secretRef:
-              name: mysql
+                name: mysql
           
 ---
 apiVersion: v1
