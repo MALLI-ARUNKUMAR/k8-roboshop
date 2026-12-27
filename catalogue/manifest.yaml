@@ -37,7 +37,7 @@ spec:
     spec:
       containers:
         - name: catalogue
-          image: arunmalli/catalogue:1.0.0
+          image: arunmalli/catalogue:1.0.2
           imagePullPolicy: Always
           resources:
             requests:
