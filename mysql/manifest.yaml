@@ -10,7 +10,9 @@ metadata:
 type: Opaque
 stringData:
   MYSQL_ROOT_PASSWORD: "RoboShop@1"
-  
+
+---
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
