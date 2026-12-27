@@ -42,10 +42,10 @@ spec:
           resources:
             requests:
               cpu: "250m"
-              memory: "300Mi"
+              memory: "512Mi"
             limits:
-              cpu: "300"
-              memory: "350Mi"  
+              cpu: "500m"
+              memory: "768Mi"  
 
           startupProbe:
             httpGet:
@@ -53,7 +53,7 @@ spec:
               port: 8080
             periodSeconds: 10
             failureThreshold: 30 
-            
+
           readinessProbe:
             httpGet:
               path: /health
