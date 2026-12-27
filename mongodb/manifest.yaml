@@ -1,5 +1,5 @@
 apiVersion: apps/v1
-Kind: Deployment
+kind: Deployment
 metadata:
   name: mongodb
   namespace: roboshop
@@ -10,13 +10,13 @@ metadata:
 spec:
   replicas: 1
   selector:
-    matchLable:
+    matchlabels:
       project: roboshop
       tier: db
       component: mongodb
   template:
     metadata:
-      lables:
+      labels:
         project: roboshop
         tier: db
         component: mongodb
@@ -30,19 +30,19 @@ Kind: Service
 metadata:
   name: mongodb
   namespace: roboshop
-  lables:
+  labels:
     project: roboshop
     tier: db
     component: mongodb
 spec:
-  selectors:
+  selector:
     project: roboshop
     tier: db
     component: mongodb
   ports:
     - protocol: TCP
       port: 27017
-      targetport: 27017  
+      targetPort: 27017  
 
 
 
