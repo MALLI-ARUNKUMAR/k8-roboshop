@@ -43,6 +43,7 @@ spec:
       containers:
         - name: payment
           image: arunmalli/payment:1.0.0
+          cmd: ["sleep","2000"]
           imagePullPolicy: Always
           resources:
             requests:
