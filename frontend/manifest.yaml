@@ -1,0 +1,71 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  namespace: roboshop
+  labels:
+    project: roboshop
+    tier: frontend
+    component: frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      project: roboshop
+      tier: frontend
+      component: frontend
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        tier: frontend
+        component: frontend
+    spec:
+      containers:
+        - name: frontend
+          image: arunmalli/frontend:1.0.0
+          imagePullPolicy: Always
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "130m"
+              memory: "188Mi"  
+
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 80
+            failureThreshold: 2
+            periodSeconds: 10
+            initialDelaySeconds: 15 
+          livenessProbe: 
+            httpGet:
+              path: /health
+              port: 80
+            failureThreshold: 2
+            periodSeconds: 10 
+          envFrom:
+          - configMapRef:
+              name: frontend  
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+  namespace: roboshop
+  labels:
+    project: roboshop
+    tier: frontend
+    component: frontend
+spec:
+  selector:
+    project: roboshop
+    tier: frontend
+    component: frontend
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80  
