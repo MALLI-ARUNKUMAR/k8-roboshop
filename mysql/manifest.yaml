@@ -38,7 +38,7 @@ spec:
     spec:
       containers:
         - name: mysql
-          image: mysql:8.0
+          image: arunmalli/mysql:8.0
           envFrom:
             - secretRef:
                 name: mysql
