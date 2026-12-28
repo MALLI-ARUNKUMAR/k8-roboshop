@@ -16,7 +16,7 @@ kind: Deployment
 metadata:
   name: shipping
   namespace: roboshop
-  # these labels are replicaset labels
+  
   labels:
     project: roboshop
     tier: backend
@@ -24,12 +24,12 @@ metadata:
 spec:
   replicas: 1
   selector:
-    # using these labels replica set selects the pod
+    
     matchLabels:
       project: roboshop
       tier: backend
       component: shipping
-  # This is pod definition, pod is subset of replicaset
+  
   template:
     metadata:
       labels:
@@ -40,7 +40,7 @@ spec:
       containers:
       - name: shipping
         image: arunmalli/shipping:1.0.0
-        imagePullPolicy: Always # safe to pull everytime, there may be images with same version rebuilt and pushed
+        imagePullPolicy: Always 
         resources:
           requests:
             cpu: "200m"
@@ -49,11 +49,10 @@ spec:
             cpu: "200m"
             memory: "256Mi"
         readinessProbe:
-          # httpGet:
-          #   path: /health
-          #   port: 8080
-          tcpSocket:
-            port: 8080
+          httpGet:
+             path: /health
+             port: 8080
+          
           failureThreshold: 2
           periodSeconds: 10
           initialDelaySeconds: 15
